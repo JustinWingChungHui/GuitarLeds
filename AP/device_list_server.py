@@ -92,7 +92,7 @@ def render_page(devices, journal):
     for d in devices:
         rows += f"""
         <tr>
-            <td>{html.escape(d['ip'])}</td>
+            <td><a href="http://{html.escape(d['ip'])}">{html.escape(d['ip'])}</a></td>
             <td>{html.escape(d['hostname'])}</td>
             <td>{html.escape(d['mac'])}</td>
             <td>{d['expires_in_min']} min</td>

@@ -5,7 +5,7 @@ Wants=NetworkManager.service
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/python3 /home/justin/device_list_server.py 8080
+ExecStart=/usr/bin/python3 /home/justin/device_list_server.py 80
 Restart=on-failure
 RestartSec=5
 User=root
