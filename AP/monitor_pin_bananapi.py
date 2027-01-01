@@ -16,16 +16,12 @@ def set_playlist(playlist_id: int):
     """Tell WLED to start the given playlist id."""
     try:
         # Switch playlist
-        requests.post(
+        response = requests.post(
             f"http://{WLED_IP}/json/state",
-            json={"ps": playlist_id}
+            json={"ps": playlist_id},
+            timeout=(2,3), # connect, read (seconds)
         )
-
-        # Next Preset
-        requests.post(
-            f"http://{WLED_IP}/json/state",
-            json={"np": True}
-        )
+        response.raise_for_status()
 
     except requests.RequestException as exc:
         print("Failed to set WLED playlist %s: %s", playlist_id, exc)

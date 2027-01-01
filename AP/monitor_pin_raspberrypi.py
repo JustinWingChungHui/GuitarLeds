@@ -15,12 +15,16 @@ button = Button(BUTTON_PIN, bounce_time=0.1)  # 100ms debounce
 
 def set_playlist(playlist_id: int):
     """Tell WLED to start the given playlist id."""
+    log.info("Setting playlist %s", playlist_id)
     try:
-        # Switch playlist and next preset (np=True) to start it immediately
-        requests.post(
+        # Switch playlistrasspberry pi
+        response = requests.post(
             f"http://{WLED_IP}/json/state",
-            json={"ps": playlist_id, "np": True}
+            json={"ps": playlist_id},
+            timeout=(2,3), # connect, read (seconds)
         )
+        response.raise_for_status()
+        log.info("Playlist successfully set %s", playlist_id)
 
     except requests.RequestException as exc:
         log.exception("Failed to set WLED playlist %s", exc)
